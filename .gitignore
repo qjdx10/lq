@@ -38,8 +38,9 @@ coverage/
 tmp/
 temp/
 
-# 其他
-*.exe
+# 其他，除了 release 目录中的文件
+!release/
+!release/*
 *.dll
 *.pdb
 *.lib
