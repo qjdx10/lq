@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+MIT License
+
+Copyright (c) 2026 Basketball Scoreboard
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBL篮球比赛比分展示</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="display-nbl.css">
+</head>
+<body>
+    <!-- BEGIN: Main Scoreboard Container -->
+    <main class="scoreboard-container" id="scorebar" data-purpose="scoreboard-root" style="-webkit-app-region: drag;">
+        <!-- Top Main Bar -->
+        <section class="primary-stats-bar" data-purpose="primary-stats-bar">
+            <div class="glossy-overlay"></div>
+            
+            <!-- BEGIN: League Logo Section -->
+            <div class="league-logo-section" data-purpose="league-logo">
+                <div class="logo-placeholder">
+                    <img class="league-logo-img" id="league-logo-img" src="" alt="赛事Logo" style="display: none;">
+                    <span class="logo-text" id="league-name-display">NBL</span>
+                </div>
+            </div>
+            <!-- END: League Logo Section -->
+            
+            <!-- BEGIN: Home Team (Left) -->
+            <div class="team-section home-team-section" data-purpose="team-left-info">
+                <div class="team-info">
+                    <span class="team-name-full" id="home-name-display">主队</span>
+                    <span class="team-name-short" id="home-short-display">HOME</span>
+                </div>
+            </div>
+            <!-- END: Home Team (Left) -->
+            
+            <!-- BEGIN: Scores Section -->
+            <div class="scores-section" data-purpose="live-score">
+                <div class="scores-wrapper">
+                    <span class="score-number home-score" id="home-score-display">0</span>
+                    <div class="score-divider"></div>
+                    <span class="score-number away-score" id="away-score-display">0</span>
+                </div>
+            </div>
+            <!-- END: Scores Section -->
+            
+            <!-- BEGIN: Away Team (Right) -->
+            <div class="team-section away-team-section" data-purpose="team-right-info">
+                <div class="team-info">
+                    <span class="team-name-full" id="away-name-display">客队</span>
+                    <span class="team-name-short" id="away-short-display">AWAY</span>
+                </div>
+            </div>
+            <!-- END: Away Team (Right) -->
+            
+            <!-- BEGIN: Game Meta (Time/Period) -->
+            <div class="game-meta-section" data-purpose="game-clock-section">
+                <div class="meta-wrapper">
+                    <!-- Period Display - 根据语言自动显示 -->
+                    <div class="period-display" id="period-display">
+                        <span class="period-content" id="period-content">第一节</span>
+                    </div>
+                </div>
+            </div>
+            <!-- END: Game Meta (Time/Period) -->
+        </section>
+        
+        <!-- Bottom Indicators Bar (Fouls) -->
+        <section class="fouls-bar" data-purpose="bottom-indicator-bar">
+            <div class="fouls-gradient"></div>
+            
+            <!-- Left Foul Markers -->
+            <div class="fouls-container fouls-left" id="home-fouls-dots" data-purpose="fouls-left">
+                <div class="foul-dot"></div>
+                <div class="foul-dot"></div>
+                <div class="foul-dot"></div>
+                <div class="foul-dot"></div>
+                <div class="foul-dot"></div>
+            </div>
+            
+            <!-- Right Foul Markers -->
+            <div class="fouls-container fouls-right" id="away-fouls-dots" data-purpose="fouls-right">
+                <div class="foul-dot"></div>
+                <div class="foul-dot"></div>
+                <div class="foul-dot"></div>
+                <div class="foul-dot"></div>
+                <div class="foul-dot"></div>
+            </div>
+        </section>
+    </main>
+    <!-- END: Main Scoreboard Container -->
+    
+    <!-- Socket.io 客户端库 -->
+    <script src="socket.io.js"></script>
+    <script src="config-manager.js"></script>
+    <script src="display-nbl.js"></script>
+</body>
+</html>

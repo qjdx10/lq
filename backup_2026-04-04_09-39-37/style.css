@@ -1,0 +1,1521 @@
+/* 全局样式 - Apple Design风格 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: #f5f5f7;
+    padding: 20px;
+    min-height: 100vh;
+    color: #1d1d1f;
+}
+
+.scoreboard {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    border: 1px solid #e5e5ea;
+}
+
+h1 {
+    text-align: center;
+    color: #1d1d1f;
+    margin-bottom: 0;
+    padding: 24px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+h1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.8s ease;
+}
+
+h1:hover::before {
+    left: 100%;
+}
+
+h1:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 选项卡样式 */
+.tab-container {
+    width: 100%;
+}
+
+.tabs {
+    display: flex;
+    background: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 16px 24px;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #6c757d;
+    text-align: center;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+    border-right: 1px solid #dee2e6;
+}
+
+.tab-btn:last-child {
+    border-right: none;
+}
+
+.tab-btn:hover {
+    background: rgba(0, 113, 227, 0.05);
+    color: #0071e3;
+}
+
+.tab-btn.active {
+    background: #ffffff;
+    color: #0071e3;
+    box-shadow: 0 2px 8px rgba(0, 113, 227, 0.15);
+    transform: translateY(-1px);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #0071e3, #64b5f6);
+    border-radius: 3px 3px 0 0;
+}
+
+.tab-content {
+    padding: 30px;
+}
+
+.section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e5e5ea;
+}
+
+h2 {
+    color: #1d1d1f;
+    margin-bottom: 25px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    border-bottom: 2px solid #e5e5ea;
+    padding-bottom: 10px;
+    letter-spacing: -0.01em;
+}
+
+/* 球队信息部分 */
+.team-info {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.home-info, .away-info {
+    flex: 1;
+    min-width: 200px;
+    padding: 15px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    border: 1px solid #dee2e6;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.home-info:hover, .away-info:hover {
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.home-info {
+    border-top: 3px solid #4caf50;
+}
+
+.away-info {
+    border-top: 3px solid #ff9800;
+}
+
+.home-info h3, .away-info h3 {
+    margin-bottom: 15px;
+    font-size: 1rem;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 8px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
+
+.home-info h3 {
+    color: #4caf50;
+}
+
+.away-info h3 {
+    color: #ff9800;
+}
+
+.confirm-section {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #dee2e6;
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, #ff9500, #ff6a00) !important;
+    color: white !important;
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 0.85rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 6px rgba(255, 149, 0, 0.3) !important;
+    border: none !important;
+    font-family: inherit !important;
+    font-weight: 600 !important;
+    min-width: 70px !important;
+    text-align: center !important;
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(255, 149, 0, 0.4) !important;
+    background: linear-gradient(135deg, #ff6a00, #cc5500) !important;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 10px;
+    flex-wrap: nowrap;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    transition: all 0.2s ease;
+}
+
+/* 针对LOGO行的特殊调整 */
+.info-row:nth-child(3) {
+    align-items: flex-start;
+}
+
+.info-row:nth-child(3) .logo-preview {
+    margin-right: 8px;
+    margin-top: 2px;
+}
+
+/* 按钮容器 */
+.button-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 2px;
+    width: 50px;
+}
+
+.info-row:nth-child(3) .upload-btn,
+.info-row:nth-child(3) .reset-logo-btn {
+    margin-left: 0 !important;
+}
+
+.info-row:hover {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.info-row label {
+    width: 80px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: #495057;
+    font-size: 0.85rem;
+}
+
+.info-row input[type="text"] {
+    padding: 8px;
+    border: 1px solid #e5e5ea;
+    border-radius: 6px;
+    width: 120px;
+    flex-grow: 1;
+    background: #ffffff;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.info-row input[type="text"]:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.info-row input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #0071e3;
+    transition: all 0.2s ease;
+}
+
+.info-row input[type="checkbox"]:hover {
+    transform: scale(1.05);
+}
+
+.info-row input[type="file"] {
+    display: none;
+}
+
+.upload-btn,
+.reset-logo-btn {
+    padding: 5px 6px !important;
+    border-radius: 5px !important;
+    cursor: pointer !important;
+    font-size: 0.75rem !important;
+    white-space: nowrap !important;
+    transition: all 0.3s ease !important;
+    display: inline-block !important;
+    text-align: center !important;
+    font-family: inherit !important;
+    font-weight: 600 !important;
+    width: 100% !important;
+    height: 28px !important;
+    box-sizing: border-box !important;
+}
+
+.upload-btn {
+    background: linear-gradient(135deg, #64b5f6, #42a5f5) !important;
+    color: white !important;
+    box-shadow: 0 2px 6px rgba(100, 181, 246, 0.3) !important;
+    border: none !important;
+}
+
+.upload-btn:hover {
+    background: linear-gradient(135deg, #42a5f5, #2196f3) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4) !important;
+}
+
+.reset-logo-btn {
+    background: linear-gradient(135deg, #ff9500, #ff6a00) !important;
+    color: white !important;
+    box-shadow: 0 2px 6px rgba(255, 149, 0, 0.3) !important;
+    border: none !important;
+}
+
+.reset-logo-btn:hover {
+    background: linear-gradient(135deg, #ff6a00, #cc5500) !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(255, 149, 0, 0.4) !important;
+}
+
+.logo-preview {
+    width: 70px;
+    height: 70px;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.logo-preview:hover {
+    border-color: #64b5f6;
+    box-shadow: 0 0 15px rgba(100, 181, 246, 0.4);
+    transform: scale(1.02);
+}
+
+.logo-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+/* 比分控制部分 */
+.score-control {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.team-score {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    background: #f2f2f7;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e5e5ea;
+    transition: all 0.2s ease;
+}
+
+.team-score:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.team-score h3 {
+    margin-bottom: 15px;
+    color: #1d1d1f;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.team-name-display {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #6e6e73;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e5ea;
+}
+
+.score-display {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: #1d1d1f;
+    letter-spacing: -0.02em;
+}
+
+.score-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.add-btn, .sub-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    font-family: inherit;
+}
+
+.add-btn {
+    background: #34c759;
+    color: white;
+}
+
+.add-btn:hover {
+    background: #30b551;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(52, 199, 89, 0.3);
+}
+
+.sub-btn {
+    background: #ff3b30;
+    color: white;
+}
+
+.sub-btn:hover {
+    background: #ff2d20;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(255, 59, 48, 0.3);
+}
+
+.fouls-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border: 1px solid #e5e5ea;
+}
+
+.fouls-section h4 {
+    margin-bottom: 10px;
+    color: #1d1d1f;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: -0.01em;
+}
+
+.fouls-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+.fouls-display span {
+    font-weight: 600;
+    font-size: 1.3rem;
+    min-width: 60px;
+    text-align: center;
+    background: #f2f2f7;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: #1d1d1f;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e5ea;
+}
+
+.foul-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* 比分控制部分 */
+.game-control {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.control-group {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #dee2e6;
+}
+
+.control-group h3 {
+    margin-bottom: 12px;
+    color: #1d1d1f;
+    font-size: 1rem;
+    font-weight: 600;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 8px;
+}
+
+.control-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.control-row label {
+    width: 80px;
+    font-weight: 600;
+    flex-shrink: 0;
+    color: #495057;
+    font-size: 0.85rem;
+}
+
+.control-row select {
+    padding: 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 0 1 120px;
+}
+
+.control-row select:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.1);
+}
+
+.control-row input[type="color"] {
+    width: 40px;
+    height: 30px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 2px;
+    flex: 0 1 auto;
+}
+
+.phase-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-grow: 1;
+    justify-content: flex-start;
+}
+
+.phase-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #64b5f6, #42a5f5);
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.3);
+    flex: 0 1 auto;
+    min-width: 80px;
+    text-align: center;
+}
+
+.phase-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4);
+    background: linear-gradient(135deg, #42a5f5, #2196f3);
+}
+
+.phase-btn.active {
+    background: linear-gradient(135deg, #0071e3, #0056b3);
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.4);
+    transform: translateY(-1px);
+}
+
+.time-display {
+    padding: 10px 15px;
+    background: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    min-width: 100px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1d1d1f;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.control-row button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #64b5f6, #42a5f5);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.3);
+    margin-right: 10px;
+}
+
+.control-row button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4);
+    background: linear-gradient(135deg, #42a5f5, #2196f3);
+}
+
+.pause-btn {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff9500, #ff6a00);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(255, 149, 0, 0.3);
+    margin-right: 10px;
+}
+
+.pause-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 149, 0, 0.4);
+    background: linear-gradient(135deg, #ff6a00, #cc5500);
+}
+
+#pause-btn.active {
+    background: linear-gradient(135deg, #ff3b30, #cc2b20);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.4);
+    transform: translateY(-1px);
+}
+
+#end-game-btn {
+    background: linear-gradient(135deg, #ff3b30, #cc2b20);
+    box-shadow: 0 2px 8px rgba(255, 59, 48, 0.3);
+}
+
+#end-game-btn:hover {
+    background: linear-gradient(135deg, #cc2b20, #aa231a);
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.4);
+}
+
+#end-game-btn.active {
+    background: linear-gradient(135deg, #ff3b30, #cc2b20);
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.4);
+    transform: translateY(-1px);
+}
+
+.control-row select {
+    padding: 8px 12px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    background: #f2f2f7;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 120px;
+    font-family: inherit;
+    color: #1d1d1f;
+    margin-right: 10px;
+}
+
+.control-row select:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+    background: #ffffff;
+}
+
+.control-row select:hover {
+    background: #e5e5ea;
+}
+
+/* 颜色选择器样式 */
+.control-row input[type="color"] {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: all 0.2s ease;
+}
+
+.control-row input[type="color"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.control-row input[type="color"]:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+/* 控制组样式 */
+.control-group {
+    background: #f2f2f7;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #e5e5ea;
+}
+
+.control-group h3 {
+    color: #1d1d1f;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border-bottom: 1px solid #e5e5ea;
+    padding-bottom: 12px;
+}
+
+.reset-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #dee2e6;
+}
+
+.reset-btn {
+    background: linear-gradient(135deg, #ff3b30, #cc2b20) !important;
+    color: white !important;
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 3px 10px rgba(255, 59, 48, 0.3) !important;
+    border-radius: 10px !important;
+    border: none !important;
+    transition: all 0.3s ease !important;
+    font-family: inherit !important;
+    min-width: 200px;
+}
+
+.reset-btn:hover {
+    background: linear-gradient(135deg, #cc2b20, #aa231a) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 16px rgba(255, 59, 48, 0.4) !important;
+}
+
+/* 小尺寸重置按钮 */
+.reset-btn.small {
+    padding: 4px 8px !important;
+    font-size: 12px !important;
+    border-radius: 6px !important;
+    margin-left: 5px !important;
+    font-weight: 500 !important;
+}
+
+.reset-btn.small:hover {
+    transform: translateY(-1px) !important;
+}
+
+/* 复制按钮样式 */
+.copy-btn {
+    background: #0071e3 !important;
+    color: white !important;
+    padding: 8px 15px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 2px 6px rgba(0, 113, 227, 0.3) !important;
+    border-radius: 8px !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+    font-family: inherit !important;
+    font-size: 0.9rem !important;
+    cursor: pointer !important;
+}
+
+.copy-btn:hover {
+    background: #0077ed !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 10px rgba(0, 113, 227, 0.4) !important;
+}
+
+/* 状态指示器样式 */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-light {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ff3b30;
+    box-shadow: 0 0 4px rgba(255, 59, 48, 0.5);
+    transition: all 0.3s ease;
+}
+
+.status-light.connected {
+    background: #34c759;
+    box-shadow: 0 0 8px rgba(52, 199, 89, 0.6);
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+    0%, 100% {
+        box-shadow: 0 0 8px rgba(52, 199, 89, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 16px rgba(52, 199, 89, 0.9);
+    }
+}
+
+/* 比分条设置部分 */
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.setting-row label {
+    width: 120px;
+    font-weight: 500;
+    flex-shrink: 0;
+    color: #6e6e73;
+    font-size: 0.95rem;
+}
+
+.setting-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #0071e3;
+}
+
+.setting-row select {
+    padding: 8px 12px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    background: #f2f2f7;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    color: #1d1d1f;
+}
+
+.setting-row select:focus {
+    outline: none;
+    border-color: #0071e3;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.setting-row input[type="color"] {
+    width: 60px;
+    height: 40px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #ffffff;
+}
+
+.setting-row input[type="range"] {
+    flex-grow: 1;
+    max-width: 200px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 5px;
+    background: #e5e5ea;
+    border-radius: 2.5px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.setting-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #0071e3;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 113, 227, 0.3);
+}
+
+.setting-row input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 113, 227, 0.4);
+}
+
+.setting-row input[type="range"]:focus {
+    background: #d1d1d6;
+}
+
+.setting-row span {
+    min-width: 60px;
+    font-weight: 500;
+    color: #6e6e73;
+    font-size: 0.9rem;
+}
+
+.save-btn {
+    background: #0071e3;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 113, 227, 0.3);
+    border: none;
+    margin-top: 10px;
+    font-family: inherit;
+}
+
+.save-btn:hover {
+    background: #0077ed;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 113, 227, 0.4);
+}
+
+/* 滑块样式 */
+.control-row input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 150px;
+    height: 5px;
+    background: #e5e5ea;
+    border-radius: 2.5px;
+    outline: none;
+    transition: all 0.2s ease;
+    margin-right: 12px;
+}
+
+.control-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #0071e3;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 113, 227, 0.3);
+}
+
+.control-row input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 113, 227, 0.4);
+}
+
+.control-row input[type="range"]:focus {
+    background: #d1d1d6;
+}
+
+/* 确定按钮样式 */
+.confirm-btn {
+    background: linear-gradient(135deg, #0071e3, #0056b3) !important;
+    color: white !important;
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 0.85rem !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 6px rgba(0, 113, 227, 0.3) !important;
+    border: none !important;
+    font-family: inherit !important;
+    font-weight: 600 !important;
+    min-width: 70px !important;
+    text-align: center !important;
+}
+
+.confirm-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.4) !important;
+    background: linear-gradient(135deg, #0056b3, #004085) !important;
+}
+
+.confirm-btn:active {
+    transform: translateY(0) !important;
+    box-shadow: 0 3px 8px rgba(0, 113, 227, 0.3) !important;
+}
+
+/* 主队确定按钮 */
+.home-confirm {
+    background: linear-gradient(135deg, #4caf50, #45a049) !important;
+}
+
+.home-confirm:hover {
+    background: linear-gradient(135deg, #45a049, #3d8b40) !important;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4) !important;
+}
+
+/* 客队确定按钮 */
+.away-confirm {
+    background: linear-gradient(135deg, #ff9800, #f57c00) !important;
+}
+
+.away-confirm:hover {
+    background: linear-gradient(135deg, #f57c00, #e65100) !important;
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4) !important;
+}
+
+/* 新比分控制布局 */
+.score-control-new {
+    margin: 20px 0;
+}
+
+/* 顶部实时比分显示 */
+.score-display-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.team-info-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.team-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.home-badge {
+    background: linear-gradient(135deg, #4caf50, #45a049);
+    color: white;
+}
+
+.away-badge {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: white;
+}
+
+.team-name-top {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.fouls-top {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.live-score {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    flex: 1;
+    max-width: 300px;
+}
+
+.score-left {
+    flex: 1;
+    text-align: right;
+    padding-right: 15px;
+}
+
+.score-center {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.score-right {
+    flex: 1;
+    text-align: left;
+    padding-left: 15px;
+}
+
+.score-number {
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.home-score-number {
+    color: #ff6b35;
+}
+
+.away-score-number {
+    color: #4dabf7;
+}
+
+.score-separator {
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1;
+}
+
+.score-label {
+    font-size: 14px;
+    opacity: 0.7;
+    margin-top: 5px;
+}
+
+/* 操作区域 */
+.operation-area {
+    display: flex;
+    gap: 20px;
+}
+
+.team-operation {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.operation-header {
+    margin-bottom: 20px;
+}
+
+.operation-title {
+    font-size: 16px;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.operation-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 分数控制区域 */
+.score-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.point-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.point-btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #64b5f6, #42a5f5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.3);
+}
+
+.point-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4);
+}
+
+.subtract-section {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.subtract-btn {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    color: white;
+    box-shadow: 0 2px 8px rgba(149, 165, 166, 0.3);
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.subtract-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(149, 165, 166, 0.4);
+}
+
+.clear-score-btn {
+    background: linear-gradient(135deg, #ff7675, #d63031);
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 118, 117, 0.3);
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-score-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 118, 117, 0.4);
+    background: linear-gradient(135deg, #d63031, #b71c1c);
+}
+
+/* 犯规控制区域 */
+.foul-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.foul-display {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 12px;
+    padding: 12px 16px;
+    border: 1px solid #dee2e6;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.foul-display:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
+}
+
+.foul-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #212529;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.foul-count-box {
+    font-size: 28px;
+    font-weight: 700;
+    color: #ff9800;
+    text-shadow: 0 2px 4px rgba(255, 152, 0, 0.3);
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border: 2px solid #ffc107;
+    border-radius: 10px;
+    padding: 8px 20px;
+    min-width: 70px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(255, 152, 0, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.foul-count-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s ease;
+}
+
+.foul-count-box:hover::before {
+    left: 100%;
+}
+
+.foul-count-box:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.3);
+    border-color: #e68a00;
+}
+
+.foul-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.control-btn {
+    flex: 1;
+    padding: 14px 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    font-family: inherit;
+}
+
+.foul-btn {
+    background: linear-gradient(135deg, #ffb74d, #ffa726);
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 183, 77, 0.3);
+}
+
+.foul-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 183, 77, 0.4);
+    background: linear-gradient(135deg, #ffa726, #f57c00);
+}
+
+.subtract-foul-btn {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    color: white;
+    box-shadow: 0 2px 8px rgba(149, 165, 166, 0.3);
+}
+
+.subtract-foul-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(149, 165, 166, 0.4);
+    background: linear-gradient(135deg, #7f8c8d, #6c757d);
+}
+
+.clear-foul-btn {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+}
+
+.clear-foul-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.4);
+    background: linear-gradient(135deg, #f57c00, #e65100);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    .team-info {
+        flex-direction: column;
+    }
+    
+    .score-control {
+        flex-direction: column;
+    }
+    
+    .control-row {
+        flex-wrap: wrap;
+    }
+    
+    .info-row {
+        flex-wrap: wrap;
+    }
+    
+    .phase-buttons {
+        flex-wrap: wrap;
+    }
+    
+    .tab-content {
+        padding: 20px;
+    }
+    
+    .section {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .scoreboard {
+        border-radius: 12px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+        padding: 15px;
+    }
+    
+    h2 {
+        font-size: 1.1rem;
+    }
+    
+    .tab-btn {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+    }
+    
+    .tab-content {
+        padding: 15px;
+    }
+    
+    .section {
+        padding: 15px;
+    }
+    
+    .team-score {
+        padding: 20px;
+    }
+    
+    .score-display {
+        font-size: 2.5rem;
+        padding: 15px;
+    }
+    
+    .score-buttons {
+        gap: 8px;
+    }
+    
+    .add-btn, .sub-btn {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+}
+
+/* 作者信息样式 */
+.footer {
+    margin-top: 20px;
+    text-align: center;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer span {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+/* 响应式设计 - 作者信息 */
+@media (max-width: 600px) {
+    .footer {
+        margin-top: 15px;
+    }
+    
+    .footer span {
+        font-size: 0.8rem;
+    }
+}

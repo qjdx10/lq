@@ -1,0 +1,69 @@
+{
+  "name": "basketball-scoreboard",
+  "version": "2.0.0",
+  "description": "篮球比赛计分器 - 控制端桌面应用",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.basketball.scoreboard",
+    "productName": "篮球比赛计分器",
+    "icon": "assets/icon.ico",
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "files": [
+      "index.html",
+      "style.css",
+      "script.js",
+      "display.html",
+      "display.css",
+      "display.js",
+      "main.js",
+      "preload.js",
+      "package.json",
+      "assets/"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "compression": "maximum"
+  },
+  "keywords": [
+    "basketball",
+    "scoreboard",
+    "score",
+    "game"
+  ],
+  "author": "",
+  "license": "MIT"
+}

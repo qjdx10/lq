@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<!--
+MIT License
+
+Copyright (c) 2026 Basketball Scoreboard
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>篮球比赛计分器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scoreboard">
+        <h1>篮球比赛计分器 | Basketball Scoreboard</h1>
+        
+        <!-- 选项卡导航 -->
+        <div class="tab-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('team-info')">球队信息</button>
+                <button class="tab-btn" onclick="openTab('score-control')">比分控制</button>
+                <button class="tab-btn" onclick="openTab('game-control')">比赛控制</button>
+            </div>
+            
+            <!-- 球队信息部分 -->
+            <div class="tab-content" id="team-info">
+                <div class="team-info">
+                    <div class="home-info">
+                        <h3>主队信息</h3>
+                        <div class="info-row">
+                            <label>主队名称:</label>
+                            <input type="text" id="home-name" value="主队">
+                        </div>
+                        <div class="info-row">
+                            <label>简称:</label>
+                            <input type="text" id="home-english" value="HOME TEAM">
+                        </div>
+                        <div class="info-row">
+                            <label>队伍LOGO:</label>
+                            <div class="logo-preview" id="home-logo-preview">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'></path><path d='M2 17l10 5 10-5'></path><path d='M2 12l10 5 10-5'></path></svg>" alt="主队队徽" id="home-logo">
+                            </div>
+                            <input type="file" id="home-logo-upload" accept="image/*" onchange="uploadLogo('home')">
+                                <div class="button-container">
+                                    <label for="home-logo-upload" class="upload-btn">选择</label>
+                                    <button class="reset-logo-btn" onclick="resetLogo('home')">重置</button>
+                                </div>
+                        </div>
+                        <div class="confirm-section">
+                            <button class="btn confirm-btn home-confirm" onclick="confirmTeamInfo('home')">确定</button>
+                            <button class="btn reset-btn home-reset" onclick="resetTeamInfo('home')">重置</button>
+                        </div>
+                    </div>
+                    <div class="away-info">
+                        <h3>客队信息</h3>
+                        <div class="info-row">
+                            <label>客队名称:</label>
+                            <input type="text" id="away-name" value="客队">
+                        </div>
+                        <div class="info-row">
+                            <label>简称:</label>
+                            <input type="text" id="away-english" value="AWAY TEAM">
+                        </div>
+                        <div class="info-row">
+                            <label>队伍LOGO:</label>
+                            <div class="logo-preview" id="away-logo-preview">
+                                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2L2 7l10 5 10-5-10-5z'></path><path d='M2 17l10 5 10-5'></path><path d='M2 12l10 5 10-5'></path></svg>" alt="客队队徽" id="away-logo">
+                            </div>
+                            <input type="file" id="away-logo-upload" accept="image/*" onchange="uploadLogo('away')">
+                                <div class="button-container">
+                                    <label for="away-logo-upload" class="upload-btn">选择</label>
+                                    <button class="reset-logo-btn" onclick="resetLogo('away')">重置</button>
+                                </div>
+                        </div>
+                        <div class="confirm-section">
+                            <button class="btn confirm-btn away-confirm" onclick="confirmTeamInfo('away')">确定</button>
+                            <button class="btn reset-btn away-reset" onclick="resetTeamInfo('away')">重置</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="reset-section">
+                    <button class="reset-btn" onclick="resetTeamInfo()">重置球队信息</button>
+                </div>
+            </div>
+            
+            <!-- 比分控制部分 -->
+            <div class="tab-content" id="score-control" style="display: none;">
+                <div class="score-control-new">
+                    <!-- 实时比分显示 -->
+                    <div class="score-display-top">
+                        <div class="team-info-top home-top">
+                                <div class="team-badge home-badge">主队</div>
+                                <div class="team-name-top" id="home-name-top">主队</div>
+                                <div class="fouls-top">犯规 <span id="home-fouls-top">0</span></div>
+                            </div>
+                        <div class="live-score">
+                            <div class="score-left">
+                                <span class="score-number home-score-number">0</span>
+                            </div>
+                            <div class="score-center">
+                                <span class="score-separator">:</span>
+                                <div class="score-label">实时比分</div>
+                            </div>
+                            <div class="score-right">
+                                <span class="score-number away-score-number">0</span>
+                            </div>
+                        </div>
+                        <div class="team-info-top away-top">
+                                <div class="team-badge away-badge">客队</div>
+                                <div class="team-name-top" id="away-name-top">客队</div>
+                                <div class="fouls-top">犯规 <span id="away-fouls-top">0</span></div>
+                            </div>
+                    </div>
+                    
+                    <!-- 操作区域 -->
+                    <div class="operation-area">
+                        <!-- 主队操作 -->
+                        <div class="team-operation home-operation">
+                            <div class="operation-header">
+                                <div class="operation-title">主队操作</div>
+                            </div>
+                            <div class="operation-buttons">
+                                <!-- 分数控制 -->
+                                <div class="score-controls">
+                                    <div class="point-buttons">
+                                        <button class="point-btn" onclick="addScore('home', 1)">+1</button>
+                                        <button class="point-btn" onclick="addScore('home', 2)">+2</button>
+                                        <button class="point-btn" onclick="addScore('home', 3)">+3</button>
+                                    </div>
+                                    <div class="subtract-section">
+                                        <button class="control-btn subtract-btn" onclick="subtractScore('home', 1)">-1</button>
+                                        <button class="control-btn clear-score-btn" onclick="clearScore('home')">清零</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- 犯规控制 -->
+                                <div class="foul-controls">
+                                    <div class="foul-display">
+                                        <div class="foul-label">本场犯规次数</div>
+                                        <div class="foul-count-box" id="home-foul-count">0</div>
+                                    </div>
+                                    <div class="foul-buttons">
+                                        <button class="control-btn foul-btn" onclick="addFoul('home')">+1</button>
+                                        <button class="control-btn subtract-foul-btn" onclick="subtractFoul('home')">-1</button>
+                                        <button class="control-btn clear-foul-btn" onclick="clearFouls('home')">清零</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 客队操作 -->
+                        <div class="team-operation away-operation">
+                            <div class="operation-header">
+                                <div class="operation-title">客队操作</div>
+                            </div>
+                            <div class="operation-buttons">
+                                <!-- 分数控制 -->
+                                <div class="score-controls">
+                                    <div class="point-buttons">
+                                        <button class="point-btn" onclick="addScore('away', 1)">+1</button>
+                                        <button class="point-btn" onclick="addScore('away', 2)">+2</button>
+                                        <button class="point-btn" onclick="addScore('away', 3)">+3</button>
+                                    </div>
+                                    <div class="subtract-section">
+                                        <button class="control-btn subtract-btn" onclick="subtractScore('away', 1)">-1</button>
+                                        <button class="control-btn clear-score-btn" onclick="clearScore('away')">清零</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- 犯规控制 -->
+                                <div class="foul-controls">
+                                    <div class="foul-display">
+                                        <div class="foul-label">本场犯规次数</div>
+                                        <div class="foul-count-box" id="away-foul-count">0</div>
+                                    </div>
+                                    <div class="foul-buttons">
+                                        <button class="control-btn foul-btn" onclick="addFoul('away')">+1</button>
+                                        <button class="control-btn subtract-foul-btn" onclick="subtractFoul('away')">-1</button>
+                                        <button class="control-btn clear-foul-btn" onclick="clearFouls('away')">清零</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 比赛控制部分 -->
+            <div class="tab-content" id="game-control" style="display: none;">
+                <div class="game-control">
+                    <!-- 比赛基本控制 -->
+                    <div class="control-group">
+                        <h3>比赛控制</h3>
+                        <div class="control-row">
+                            <label>比赛阶段:</label>
+                            <div class="phase-buttons">
+                                <button class="phase-btn" onclick="setPhase('warmup')">热身</button>
+                                <button class="phase-btn" onclick="setPhase('1st')">第一节</button>
+                                <button class="phase-btn" onclick="setPhase('2nd')">第二节</button>
+                                <button class="phase-btn" onclick="setPhase('halftime')">中场</button>
+                                <button class="phase-btn" onclick="setPhase('3rd')">第三节</button>
+                                <button class="phase-btn" onclick="setPhase('4th')">第四节</button>
+                                <button class="phase-btn" onclick="setPhase('overtime')">加时</button>
+                            </div>
+                        </div>
+                        <div class="control-row">
+                            <label>比赛控制:</label>
+                            <button class="pause-btn" id="pause-btn">暂停</button>
+                            <button class="pause-btn" onclick="endGame()" id="end-game-btn">比赛结束</button>
+                        </div>
+                        <div class="control-row">
+                            <label>阶段显示:</label>
+                            <select id="language-select" onchange="changeLanguage()">
+                                <option value="zh">中文</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 显示控制 -->
+                    <div class="control-group">
+                        <h3>显示控制</h3>
+                        <div class="control-row">
+                            <label>显示队标:</label>
+                            <input type="checkbox" id="show-logos" onchange="toggleLogos()">
+                            <label>显示比分条:</label>
+                            <input type="checkbox" id="show-scorebar" checked onchange="toggleScorebar()">
+                            <label>显示效果:</label>
+                            <select id="scorebar-effect" onchange="updateScorebarEffect()">
+                                <option value="none">无效果</option>
+                                <option value="scale">中间展开</option>
+                                <option value="fade">渐隐渐现</option>
+                                <option value="slide-up">向上滑出</option>
+                                <option value="slide-down">向下滑出</option>
+                            </select>
+                        </div>
+
+                        <div class="control-row">
+                            <label>显示端地址:</label>
+                            <input type="text" id="display-url" readonly style="width: 250px; margin-right: 10px;">
+                            <button class="copy-btn" onclick="copyDisplayUrl()">复制</button>
+                        </div>
+                        <div class="control-row">
+                            <label>显示端状态:</label>
+                            <div class="status-indicator">
+                                <div class="status-light" id="display-status-light"></div>
+                                <span id="display-status-text">未连接</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 视觉效果 -->
+                    <div class="control-group">
+                        <h3>视觉效果</h3>
+                        <div class="control-row">
+                            <label>加分效果:</label>
+                            <select id="score-effect" onchange="updateScoreEffect()">
+                                <option value="none">无效果</option>
+                                <option value="pulse">脉冲</option>
+                                <option value="flash">闪烁</option>
+                                <option value="bounce">弹跳</option>
+                                <option value="scale">放大</option>
+                            </select>
+                            <label>分数阴影:</label>
+                            <input type="checkbox" id="score-shadow" checked onchange="toggleScoreShadow()">
+                            <label>阴影颜色:</label>
+                            <input type="color" id="shadow-color" value="#000000" onchange="updateShadowColor()">
+                        </div>
+                        <div class="control-row">
+                            <label>阴影强度:</label>
+                            <input type="range" id="shadow-intensity" min="0" max="1" step="0.1" value="0.7" oninput="updateShadowIntensity()" style="width: 150px;">
+                            <span id="shadow-intensity-value">0.7</span>
+                        </div>
+                    </div>
+
+                    <!-- 颜色设置 -->
+                    <div class="control-group">
+                        <h3>颜色设置</h3>
+                        <div class="control-row">
+                            <label>主队颜色:</label>
+                            <select id="home-color-mode" onchange="updateColors()">
+                                <option value="gradient">渐变</option>
+                                <option value="solid">纯色</option>
+                            </select>
+                            <select id="home-gradient-direction" onchange="updateColors()" style="display: inline-block;">
+                                <option value="135">右上</option>
+                                <option value="45">右下</option>
+                                <option value="90">垂直</option>
+                                <option value="0">水平</option>
+                            </select>
+                            <input type="color" id="home-color1" value="#e63946" onchange="updateColors()">
+                            <input type="color" id="home-color2" value="#c1121f" onchange="updateColors()">
+                        </div>
+                        <div class="control-row">
+                            <label>客队颜色:</label>
+                            <select id="away-color-mode" onchange="updateColors()">
+                                <option value="gradient">渐变</option>
+                                <option value="solid">纯色</option>
+                            </select>
+                            <select id="away-gradient-direction" onchange="updateColors()" style="display: inline-block;">
+                                <option value="135">右上</option>
+                                <option value="45">右下</option>
+                                <option value="90">垂直</option>
+                                <option value="0">水平</option>
+                            </select>
+                            <input type="color" id="away-color1" value="#e63946" onchange="updateColors()">
+                            <input type="color" id="away-color2" value="#c1121f" onchange="updateColors()">
+                        </div>
+                        <div class="control-row">
+                            <label>比分区域:</label>
+                            <select id="score-color-mode" onchange="updateColors()">
+                                <option value="gradient">渐变</option>
+                                <option value="solid">纯色</option>
+                            </select>
+                            <select id="score-gradient-direction" onchange="updateColors()" style="display: inline-block;">
+                                <option value="135">右上</option>
+                                <option value="45">右下</option>
+                                <option value="90">垂直</option>
+                                <option value="0">水平</option>
+                            </select>
+                            <input type="color" id="score-color1" value="#5a1a1a" onchange="updateColors()">
+                            <input type="color" id="score-color2" value="#3d1010" onchange="updateColors()">
+                        </div>
+                        <div class="control-row">
+                            <label>阶段区域:</label>
+                            <select id="phase-color-mode" onchange="updateColors()">
+                                <option value="gradient">渐变</option>
+                                <option value="solid">纯色</option>
+                            </select>
+                            <select id="phase-gradient-direction" onchange="updateColors()" style="display: inline-block;">
+                                <option value="135">右上</option>
+                                <option value="45">右下</option>
+                                <option value="90">垂直</option>
+                                <option value="0">水平</option>
+                            </select>
+                            <input type="color" id="phase-color1" value="#f8f9fa" onchange="updateColors()">
+                            <input type="color" id="phase-color2" value="#e9ecef" onchange="updateColors()">
+                        </div>
+                        <div class="control-row">
+                            <label>犯规点数量:</label>
+                            <select id="foul-dot-count" onchange="updateFoulDotCount()">
+                                <option value="4">4个</option>
+                                <option value="5">5个</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+
+                    <!-- 操作按钮 -->
+                    <div class="control-group">
+                        <div class="reset-section">
+                            <button class="reset-btn" onclick="restoreDefaults()">恢复默认</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Socket.io 客户端库 -->
+    <script src="socket.io.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- 作者信息 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span>作者：秋景冬雪 | Author: Qiujing Dongxue</span>
+        </div>
+    </footer>
+</body>
+</html>

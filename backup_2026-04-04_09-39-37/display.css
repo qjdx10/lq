@@ -1,0 +1,351 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.scorebar {
+    width: 100%;
+    max-width: 1400px;
+    height: 100px;
+    background: transparent;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    transform: skewX(-8deg);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.team-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 30px 0;
+    position: relative;
+    height: 100px;
+    overflow: hidden;
+}
+
+.team-logo {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-logo img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.home-section {
+    background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+    clip-path: polygon(0% 0, 100% 0, 100% 100%, 0% 100%);
+    flex: 1;
+}
+
+.away-section {
+    background: linear-gradient(135deg, #e63946 0%, #c1121f 100%);
+    clip-path: polygon(0% 0, 100% 0, 100% 100%, 0% 100%);
+    flex: 1;
+}
+
+.team-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: skewX(8deg);
+    height: 100%;
+}
+
+.team-name-full {
+    font-size: 38px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 2px;
+    white-space: nowrap;
+}
+
+.team-name-short {
+    font-size: 18px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+}
+
+.fouls-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.foul-dot {
+    width: 48px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 2px;
+    transition: background-color 0.3s ease;
+}
+
+.foul-dot.active {
+    background: #ffeb3b;
+    box-shadow: 0 0 5px rgba(255, 235, 59, 0.8);
+}
+
+.score-section {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #5a1a1a 0%, #3d1010 100%);
+    padding: 0 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.score {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    min-width: 140px;
+    text-align: center;
+}
+
+.score-divider {
+    width: 3px;
+    height: 70px;
+    background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.5), transparent);
+    margin: 0 20px;
+}
+
+.yellow-divider {
+    width: 4px;
+    height: 70px;
+    background: #ffeb3b;
+    margin: 0 20px;
+    border-radius: 2px;
+    box-shadow: 0 0 5px rgba(255, 235, 59, 0.8);
+}
+
+.game-phase-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 15px 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    height: 80px;
+}
+
+.game-phase-label {
+    font-size: 16px;
+    color: #495057;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0px;
+    transform: skewX(8deg);
+}
+
+.game-phase {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #212529;
+    text-transform: uppercase;
+    transform: skewX(8deg);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .scorebar {
+        transform: skewX(-6deg);
+    }
+    
+    .team-section {
+        padding: 10px 15px;
+    }
+    
+    .team-name-full {
+        font-size: 1rem;
+    }
+    
+    .team-name-short {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
+    }
+    
+    .team-info {
+        transform: skewX(6deg);
+    }
+    
+    .score-section {
+        padding: 0 20px;
+    }
+    
+    .score {
+        font-size: 2.5rem;
+        min-width: 80px;
+    }
+    
+    .score-divider {
+        height: 50px;
+        margin: 0 10px;
+    }
+    
+    .game-phase-section {
+        padding: 10px 15px;
+        min-width: 100px;
+    }
+    
+    .game-phase-label {
+        font-size: 0.5rem;
+    }
+    
+    .game-phase {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .scorebar {
+        transform: skewX(-4deg);
+    }
+    
+    .team-section {
+        padding: 8px 10px;
+    }
+    
+    .team-name-full {
+        font-size: 0.8rem;
+    }
+    
+    .team-name-short {
+        font-size: 0.5rem;
+    }
+    
+    .team-info {
+        transform: skewX(4deg);
+    }
+    
+    .score-section {
+        padding: 0 15px;
+    }
+    
+    .score {
+        font-size: 2rem;
+        min-width: 60px;
+    }
+    
+    .score-divider {
+        height: 40px;
+        margin: 0 5px;
+    }
+    
+    .game-phase-section {
+        padding: 8px 10px;
+        min-width: 80px;
+    }
+    
+    .game-phase-label {
+        font-size: 0.4rem;
+    }
+    
+    .game-phase {
+        font-size: 1rem;
+    }
+}
+
+/* 基础显示状态 */
+.scorebar {
+    opacity: 1;
+    transform: skewX(-8deg) scaleX(1);
+    transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+    transform-origin: center center;
+}
+
+/* 隐藏状态 - 中间展开效果 */
+.scorebar.hidden {
+    opacity: 0;
+    transform: skewX(-8deg) scaleX(0);
+    pointer-events: none;
+}
+
+/* 渐隐渐现效果 */
+.scorebar.effect-fade.hidden {
+    opacity: 0;
+    transform: skewX(-8deg) scaleX(1);
+}
+
+/* 向上滑出效果 */
+.scorebar.effect-slide-up.hidden {
+    opacity: 0;
+    transform: skewX(-8deg) translateY(-100%);
+}
+
+/* 向下滑出效果 */
+.scorebar.effect-slide-down.hidden {
+    opacity: 0;
+    transform: skewX(-8deg) translateY(100%);
+}
+
+/* 无效果 */
+.scorebar.effect-none.hidden {
+    opacity: 0;
+    display: none;
+}
+
+/* 加分效果动画 */
+@keyframes score-pulse {
+    0% { transform: skewX(-8deg) scale(1); }
+    50% { transform: skewX(-8deg) scale(1.2); }
+    100% { transform: skewX(-8deg) scale(1); }
+}
+
+@keyframes score-flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+@keyframes score-bounce {
+    0%, 100% { transform: skewX(-8deg) translateY(0); }
+    50% { transform: skewX(-8deg) translateY(-20px); }
+}
+
+@keyframes score-scale {
+    0% { transform: skewX(-8deg) scale(1); }
+    50% { transform: skewX(-8deg) scale(1.3); }
+    100% { transform: skewX(-8deg) scale(1); }
+}
+
+.score-effect-pulse {
+    animation: score-pulse 0.5s ease-in-out;
+}
+
+.score-effect-flash {
+    animation: score-flash 0.5s ease-in-out;
+}
+
+.score-effect-bounce {
+    animation: score-bounce 0.5s ease-in-out;
+}
+
+.score-effect-scale {
+    animation: score-scale 0.5s ease-in-out;
+}
+
+
